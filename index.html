@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Агрегатор чистых вакансий — 2026-12-22</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #121212; color: #e4e4e7; line-height: 1.5; padding: 32px 16px; }
+.container { max-width: 920px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #27272a; }
+h1 { font-size: 22px; font-weight: 600; color: #fafafa; }
+.badge { background: #27272a; color: #a1a1aa; padding: 6px 12px; border-radius: 8px; font-size: 14px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; align-items: center; }
+.search-box { flex: 1; min-width: 240px; padding: 11px 16px; background: #18181b; border: 1px solid #3f3f46; border-radius: 10px; color: #fafafa; font-size: 15px; outline: none; }
+.search-box:focus { border-color: #3b82f6; }
+.filter-select, .toggle-label { background: #18181b; border: 1px solid #3f3f46; color: #e4e4e7; padding: 11px 14px; border-radius: 10px; font-size: 14px; cursor: pointer; }
+.toggle-label { display: flex; align-items: center; gap: 8px; user-select: none; }
+.card { background: #18181b; border: 1px solid #27272a; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+.card:hover { border-color: #3f3f46; }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.src-tag { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+.src-hh { background: #450a0a; color: #fca5a5; border: 1px solid #7f1d1d; }
+.src-habr { background: #172554; color: #93c5fd; border: 1px solid #1e3a8a; }
+.src-trud { background: #052e16; color: #86efac; border: 1px solid #14532d; }
+.title { font-size: 18px; font-weight: 600; color: #60a5fa; text-decoration: none; }
+.title:hover { text-decoration: underline; }
+.date { font-size: 13px; color: #71717a; white-space: nowrap; }
+.warn { display: inline-block; background: #422006; color: #fbbf24; border: 1px solid #78350f; font-size: 12px; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
+.desc { font-size: 14px; color: #a1a1aa; margin-bottom: 16px; }
+.btn { display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 8px; }
+.btn:hover { background: #1d4ed8; }
+.empty { text-align: center; padding: 40px; background: #18181b; border-radius: 12px; color: #a1a1aa; }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Мульти-поиск вакансий (Удалёнка • Без опыта)</h1>
+<span class="badge">Показано: <span id="count">19</span> • 2026-12-22</span>
+</header>
+<div class="controls">
+<input type="text" id="searchInput" class="search-box" placeholder="Поиск по названию или стеку..." onkeyup="filterCards()">
+<select id="sourceFilter" class="filter-select" onchange="filterCards()">
+<option value="all">Все площадки</option>
+<option value="hh.ru">Только hh.ru</option>
+<option value="Хабр Карьера">Только Хабр Карьера</option>
+<option value="Работа России">Только Работа России</option>
+</select>
+<label class="toggle-label"><input type="checkbox" id="hideWarn" onchange="filterCards()"> Скрыть с предупреждениями</label>
+</div>
+<div id="cardsList">
+<div class="card" data-source="hh.ru" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-hh">hh.ru</span><a href="https://hh.ru/vacancy/140761444" target="_blank" rel="noopener noreferrer" class="title">Оператор чата/Специалист технической поддержки</a></div><span class="date">2026-12-19T14:52</span></div><p class="desc">Вакансия компании: Суханов Андрей Николаевич Создана: 19.12.2026 Регион: Москва Предполагаемый уровень месячного дохода: от 35 000 ₽</p><div class="card-footer"><a href="https://hh.ru/vacancy/140761444" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="hh.ru" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-hh">hh.ru</span><a href="https://hh.ru/vacancy/140504725" target="_blank" rel="noopener noreferrer" class="title">Стажёр DevOps / AI-инженер в Международную Компанию</a></div><span class="date">2026-12-15T16:48</span></div><p class="desc">Вакансия компании: Кей Групп Создана: 15.12.2026 Регион: Москва Предполагаемый уровень месячного дохода: от 80 000 до 250 000 ₽</p><div class="card-footer"><a href="https://hh.ru/vacancy/140504725" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="hh.ru" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-hh">hh.ru</span><a href="https://hh.ru/vacancy/140625020" target="_blank" rel="noopener noreferrer" class="title">Специалист службы поддержки (iGaming), junior</a></div><span class="date">2026-12-17T16:12</span></div><p class="desc">Вакансия компании: CLICKLEAD Создана: 17.12.2026 Регион: Москва Предполагаемый уровень месячного дохода: от 500 до 600 $</p><div class="card-footer"><a href="https://hh.ru/vacancy/140625020" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="hh.ru" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-hh">hh.ru</span><a href="https://hh.ru/vacancy/140779144" target="_blank" rel="noopener noreferrer" class="title">Помощник/ассистент руководителя</a></div><span class="date">2026-12-19T22:56</span></div><p class="desc">Вакансия компании: Green FOX Создана: 19.12.2026 Регион: Москва Предполагаемый уровень месячного дохода: от 40 000 ₽</p><div class="card-footer"><a href="https://hh.ru/vacancy/140779144" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="hh.ru" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-hh">hh.ru</span><a href="https://hh.ru/vacancy/140728277" target="_blank" rel="noopener noreferrer" class="title">Стажер по информационной безопасности (ОС Astra Linux)</a></div><span class="date">2026-12-18T23:45</span></div><p class="desc">Вакансия компании: Группа компаний Астра Создана: 18.12.2026 Регион: Москва Предполагаемый уровень месячного дохода: не указан</p><div class="card-footer"><a href="https://hh.ru/vacancy/140728277" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="hh.ru" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-hh">hh.ru</span><a href="https://hh.ru/vacancy/140729676" target="_blank" rel="noopener noreferrer" class="title">Стажер AI Product Builder (ОС Astra Linux)</a></div><span class="date">2026-12-18T23:59</span></div><p class="desc">Вакансия компании: Группа компаний Астра Создана: 18.12.2026 Регион: Москва Предполагаемый уровень месячного дохода: не указан</p><div class="card-footer"><a href="https://hh.ru/vacancy/140729676" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="hh.ru" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-hh">hh.ru</span><a href="https://hh.ru/vacancy/140977868" target="_blank" rel="noopener noreferrer" class="title">CRM-аналитик (направление Задания и Награды)</a></div><span class="date">2026-12-22T14:10</span></div><p class="desc">Вакансия компании: Альфа-Банк. Центральный офис Создана: 22.12.2026 Регион: Москва Предполагаемый уровень месячного дохода: не указан</p><div class="card-footer"><a href="https://hh.ru/vacancy/140977868" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="hh.ru" data-warn="1"><div class="card-header"><div class="title-wrap"><span class="src-tag src-hh">hh.ru</span><a href="https://hh.ru/vacancy/140725901" target="_blank" rel="noopener noreferrer" class="title">Менеджер поддержки</a></div><span class="date">2026-12-18T22:29</span></div><div class="warn">⚠️ В описании найдено: исходящие звонки</div><p class="desc">Вакансия компании: Меняйло Сергей Константинович Создана: 18.12.2026 Регион: Москва Предполагаемый уровень месячного дохода: от 39 000 до 65 000 ₽</p><div class="card-footer"><a href="https://hh.ru/vacancy/140725901" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000168358" target="_blank" rel="noopener noreferrer" class="title">Требуется «Backend-разработчик BItrix/PHP (cтажер)» (Москва)</a></div><span class="date">Tue, 22 Dec 2026</span></div><p class="desc">Компания «ИТ-компания «Лоция»» ищет хорошего специалиста на вакансию «Backend-разработчик BItrix/PHP (cтажер)». Москва (Россия). Неполный рабочий день. Можно удалённо. Требуемые навыки: #intern, #PHP, #SQL, #REST, #Битрикс24, #HTML, #CSS, #JavaScript, #CI/CD.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000168358" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000167929" target="_blank" rel="noopener noreferrer" class="title">Требуется «Стажер AI-разработчик» (Москва)</a></div><span class="date">Mon, 21 Dec 2026</span></div><p class="desc">Компания «AGIMA» ищет хорошего специалиста на вакансию «Стажер AI-разработчик». Москва (Россия). Полный рабочий день. Можно удалённо. Требуемые навыки: #intern, #Git, #Linux, #Python, #LLM.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000167929" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000168354" target="_blank" rel="noopener noreferrer" class="title">Требуется «Разработчик .NET (Стажер)» (Москва)</a></div><span class="date">Sat, 19 Dec 2026</span></div><p class="desc">Компания «ИТ-компания «Лоция»» ищет хорошего специалиста на вакансию «Разработчик .NET (Стажер)». Москва (Россия). Неполный рабочий день. Можно удалённо. Требуемые навыки: #intern, #C#.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000168354" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000162215" target="_blank" rel="noopener noreferrer" class="title">Требуется «Стажер Frontend-разработчик (React)»</a></div><span class="date">Fri, 18 Dec 2026</span></div><p class="desc">Компания «PREAX» ищет хорошего специалиста на вакансию «Стажер Frontend-разработчик (React)». Неполный рабочий день. Можно удалённо. Требуемые навыки: #intern, #CSS, #TypeScript, #JavaScript, #Git, #HTML, #React.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000162215" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000162491" target="_blank" rel="noopener noreferrer" class="title">Требуется «Стажер Backend-разработчик (Laravel)»</a></div><span class="date">Fri, 18 Dec 2026</span></div><p class="desc">Компания «PREAX» ищет хорошего специалиста на вакансию «Стажер Backend-разработчик (Laravel)». Неполный рабочий день. Можно удалённо. Требуемые навыки: #intern, #PHP, #Laravel, #PostgreSQL, #Docker, #Git.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000162491" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000171141" target="_blank" rel="noopener noreferrer" class="title">Требуется «Стажёр Python-разработчик FastAPI» (от 50 000 до 60 000 ₽)</a></div><span class="date">Fri, 18 Dec 2026</span></div><p class="desc">Компания «CodeScout» ищет хорошего специалиста на вакансию «Стажёр Python-разработчик FastAPI». От 50 000 ₽ до 60 000 ₽. Полный рабочий день. Можно удалённо. Требуемые навыки: #intern, #Python, #SQL, #Git, #PostgreSQL, #Docker, #ООП, #REST, #FastAPI, #RESTfulAPI, #Английскийязык.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000171141" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000171130" target="_blank" rel="noopener noreferrer" class="title">Требуется «Junior Fullstack разработчик» (Москва, от 90 000 до 150 000 ₽)</a></div><span class="date">Fri, 18 Dec 2026</span></div><p class="desc">Компания «Robotsguild» ищет хорошего специалиста на вакансию «Junior Fullstack разработчик». Москва (Россия). От 90 000 ₽ до 150 000 ₽. Полный рабочий день. Можно удалённо. Требуемые навыки: #intern, #Вебразработка, #TypeScript, #React, #Next.js.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000171130" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000170717" target="_blank" rel="noopener noreferrer" class="title">Требуется «Java разработчик/Java Developer (стажер)» (Москва, от 52 000 ₽)</a></div><span class="date">Wed, 16 Dec 2026</span></div><p class="desc">Компания «Aston» ищет хорошего специалиста на вакансию «Java разработчик/Java Developer (стажер)». Москва (Россия). От 52 000 ₽. Полный рабочий день. Можно удалённо. Требуемые навыки: #intern, #ApacheMaven, #Kubernetes, #SQL, #ApacheKafka, #ООП, #Oracle, #MySQL, #Java, #PostgreSQL, #Git.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000170717" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000169425" target="_blank" rel="noopener noreferrer" class="title">Требуется «Стажер AI-разработчик (fullstack) - продукты и клиентские проекты» (от 30 000 до 60 000 ₽)</a></div><span class="date">Mon, 14 Dec 2026</span></div><p class="desc">Компания «Aveds.ru» ищет хорошего специалиста на вакансию «Стажер AI-разработчик (fullstack) - продукты и клиентские проекты». От 30 000 ₽ до 60 000 ₽. Полный рабочий день. Можно удалённо. Требуемые навыки: #intern, #Git, #PostgreSQL, #Python, #Docker, #Nginx, #MongoDB, #ООП, #Dart, #Flutter, #Разработкамобильныхприложений.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000169425" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000169581" target="_blank" rel="noopener noreferrer" class="title">Требуется «Java-разработчик (Junior)» (Москва)</a></div><span class="date">Sat, 19 Dec 2026</span></div><p class="desc">Компания «Лига Цифровой Экономики» ищет хорошего специалиста на вакансию «Java-разработчик (Junior)». Москва (Россия). Полный рабочий день. Можно удалённо. Требуемые навыки: #junior, #Java, #REST, #Git, #PostgreSQL.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000169581" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+<div class="card" data-source="Хабр Карьера" data-warn="0"><div class="card-header"><div class="title-wrap"><span class="src-tag src-habr">Хабр Карьера</span><a href="https://career.habr.com/vacancies/1000170621" target="_blank" rel="noopener noreferrer" class="title">Требуется «Backend-разработчик (Python/Django)» (Москва)</a></div><span class="date">Mon, 14 Dec 2026</span></div><p class="desc">Компания «Traffic Light» ищет хорошего специалиста на вакансию «Backend-разработчик (Python/Django)». Москва (Россия). Полный рабочий день. Можно удалённо. Требуемые навыки: #junior, #Django, #Linux, #Python.</p><div class="card-footer"><a href="https://career.habr.com/vacancies/1000170621" target="_blank" rel="noopener noreferrer" class="btn">Открыть вакансию ↗</a></div></div>
+</div>
+</div>
+<script>
+function filterCards() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const src = document.getElementById('sourceFilter').value;
+  const hideW = document.getElementById('hideWarn').checked;
+  const cards = document.querySelectorAll('.card');
+  let visible = 0;
+  cards.forEach(c => {
+    const matchText = c.innerText.toLowerCase().includes(q);
+    const matchSrc = (src === 'all') || (c.getAttribute('data-source') === src);
+    const matchWarn = !hideW || c.getAttribute('data-warn') === '0';
+    if (matchText && matchSrc && matchWarn) { c.style.display = ''; visible++; }
+    else { c.style.display = 'none'; }
+  });
+  document.getElementById('count').innerText = visible;
+}
+</script>
+</body>
+</html>
